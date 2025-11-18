@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA Evolutiva: La tecnología que aprende de la naturaleza</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/black.css">
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-purple: #b537f2;
+            --neon-pink: #ff006e;
+            --dark-bg: #0a0e27;
+            --darker-bg: #050814;
+        }
+
+        .reveal {
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .reveal h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.3em;
+        }
+
+        .reveal h2 {
+            font-size: 2em;
+            color: var(--neon-purple);
+            text-shadow: 0 0 20px rgba(181, 55, 242, 0.5);
+        }
+
+        .reveal p, .reveal li {
+            color: #e0e0e0;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        .reveal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reveal li {
+            margin: 0.8em 0;
+            padding-left: 1.5em;
+            position: relative;
+        }
+
+        .reveal li:before {
+            content: "▸";
+            color: var(--neon-pink);
+            position: absolute;
+            left: 0;
+            font-size: 1.3em;
+        }
+
+        .subtitle {
+            color: var(--neon-purple);
+            font-size: 1.3em;
+            margin-top: 0.5em;
+        }
+
+        .author {
+            color: var(--neon-pink);
+            font-size: 1.1em;
+            margin-top: 1em;
+        }
+
+        .highlight {
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        .glow-box {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            border-radius: 15px;
+            padding: 1.5em;
+            margin: 1em auto;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .comparison-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 2em 0;
+        }
+
+        .comparison-box {
+            flex: 1;
+            margin: 0 1em;
+            padding: 1.5em;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .bad-box {
+            background: rgba(255, 0, 110, 0.1);
+            border: 2px solid var(--neon-pink);
+        }
+
+        .good-box {
+            background: rgba(0, 212, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+        }
+
+        .landscape-visual {
+            width: 100%;
+            height: 300px;
+            position: relative;
+            margin: 2em 0;
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 150px solid rgba(181, 55, 242, 0.3);
+        }
+
+        .mountain1 { left: 10%; }
+        .mountain2 { left: 40%; border-bottom-color: rgba(0, 212, 255, 0.3); }
+        .mountain3 { left: 70%; }
+
+        .explorer {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--neon-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 20px var(--neon-pink);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+        }
+
+        .population-dot {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .dna-helix {
+            width: 100%;
+            height: 200px;
+            background: 
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(0, 212, 255, 0.1) 10px,
+                    rgba(0, 212, 255, 0.1) 20px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 10px,
+                    rgba(181, 55, 242, 0.1) 10px,
+                    rgba(181, 55, 242, 0.1) 20px
+                );
+            border-radius: 20px;
+            margin: 2em 0;
+        }
+
+        .quote {
+            font-size: 1.8em;
+            font-style: italic;
+            color: var(--neon-blue);
+            text-align: center;
+            margin: 1em 0;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .contact-info {
+            font-size: 1em;
+            color: var(--neon-purple);
+            margin-top: 2em;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5em;
+            margin: 2em 0;
+        }
+
+        .card {
+            background: rgba(181, 55, 242, 0.1);
+            border: 2px solid var(--neon-purple);
+            border-radius: 10px;
+            padding: 1.5em;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(181, 55, 242, 0.4);
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 0.3em;
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            25% { transform: translateY(-50px) translateX(30px); }
+            50% { transform: translateY(-100px) translateX(-30px); }
+            75% { transform: translateY(-50px) translateX(30px); }
+        }
+
+        .reveal .slides section {
+            padding: 2em;
+        }
+
+        .small-text {
+            font-size: 0.9em;
+            color: #a0a0a0;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            
+            <!-- Slide 1: Portada -->
+            <section>
+                <div class="particles">
+                    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+                    <div class="particle" style="left: 30%; animation-delay: 2s;"></div>
+                    <div class="particle" style="left: 50%; animation-delay: 4s;"></div>
+                    <div class="particle" style="left: 70%; animation-delay: 1s;"></div>
+                    <div class="particle" style="left: 90%; animation-delay: 3s;"></div>
+                </div>
+                <h1>IA Evolutiva</h1>
+                <p class="subtitle">La tecnología que aprende de la naturaleza</p>
+                <div class="dna-helix"></div>
+                <p class="author">Ing. Georgina Castorena</p>
+                <p class="small-text">Maestría en Ingeniería Electrónica y Computación</p>
+            </section>
+
+            <!-- Slide 2: El problema actual en IA -->
+            <section>
+                <h2>El Problema Actual en IA</h2>
+                <div class="glow-box">
+                    <ul>
+                        <li>La IA tradicional no siempre encuentra la <span class="highlight">mejor solución</span></li>
+                        <li>Muchos problemas reales tienen <span class="highlight">miles de posibles respuestas</span></li>
+                        <li>Necesitamos técnicas que exploren más allá de lo "obvio"</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 3: Paisaje de soluciones -->
+            <section>
+                <h2>Paisaje de Soluciones</h2>
+                <p>Un problema puede imaginarse como un mapa con montañas y valles</p>
+                <div class="landscape-visual">
+                    <div class="mountain mountain1"></div>
+                    <div class="mountain mountain2"></div>
+                    <div class="mountain mountain3"></div>
+                    <div class="explorer" style="left: 15%; bottom: 80px;"></div>
+                </div>
+                <ul>
+                    <li>Valles profundos = <span class="highlight">mejores soluciones</span></li>
+                    <li>Métodos clásicos ven solo su entorno local</li>
+                    <li>Se quedan atrapados en "óptimos locales"</li>
+                </ul>
+            </section>
+
+            <!-- Slide 4: Limitaciones del descenso por gradiente -->
+            <section>
+                <h2>Limitaciones del Descenso por Gradiente</h2>
+                <div class="comparison-container">
+                    <div class="comparison-box bad-box">
+                        <div class="icon">🔦</div>
+                        <p><strong>Visión Local</strong></p>
+                        <p class="small-text">Solo explora alrededor de un punto inicial</p>
+                    </div>
+                    <div class="comparison-box bad-box">
+                        <div class="icon">🚫</div>
+                        <p><strong>Atrapado</strong></p>
+                        <p class="small-text">Fácilmente queda en mínimos locales</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5em;">Analogía: <span class="highlight">explorador con una linterna en la noche</span></p>
+            </section>
+
+            <!-- Slide 5: La naturaleza como inspiración -->
+            <section>
+                <h2>La Naturaleza como Inspiración</h2>
+                <p>La evolución resuelve problemas complejos desde hace millones de años</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon">🧬</div>
+                        <p><strong>Selección Natural</strong></p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">⚡</div>
+                        <p><strong>Mutación</strong></p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🌈</div>
+                        <p><strong>Diversidad</strong></p>
+                    </div>
+                </div>
+                <p style="margin-top: 1em;"><span class="highlight">Adaptación constante</span></p>
+            </section>
+
+            <!-- Slide 6: Qué es la IA Evolutiva -->
+            <section>
+                <h2>¿Qué es la IA Evolutiva?</h2>
+                <div class="glow-box">
+                    <ul>
+                        <li>Algoritmos que <span class="highlight">imitan procesos evolutivos</span></li>
+                        <li>En lugar de 1 solución → trabajan con <span class="highlight">poblaciones</span></li>
+                        <li>Permiten explorar mejor el espacio de búsqueda</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1.5em; font-size: 1.1em;">También conocida como <span class="highlight">Computación Evolutiva</span></p>
+            </section>
+
+            <!-- Slide 7: Por qué es tan poderosa -->
+            <section>
+                <h2>¿Por Qué es Tan Poderosa?</h2>
+                <div class="comparison-container">
+                    <div class="comparison-box good-box">
+                        <div class="icon">🌟</div>
+                        <p><strong>Mantiene Diversidad</strong></p>
+                    </div>
+                    <div class="comparison-box good-box">
+                        <div class="icon">🚀</div>
+                        <p><strong>Explora Regiones Lejanas</strong></p>
+                    </div>
+                </div>
+                <ul style="margin-top: 1.5em;">
+                    <li>Evita quedar atrapada</li>
+                    <li>Encuentra soluciones más <span class="highlight">creativas y robustas</span></li>
+                </ul>
+            </section>
+
+            <!-- Slide 8: Ejemplo visual -->
+            <section>
+                <h2>Comparación Visual</h2>
+                <div class="comparison-container">
+                    <div class="comparison-box bad-box">
+                        <p><strong>Buscador Tradicional</strong></p>
+                        <div style="position: relative; height: 150px;">
+                            <div class="explorer" style="left: 50%; bottom: 20px;"></div>
+                        </div>
+                        <p class="small-text">Un solo punto de búsqueda</p>
+                    </div>
+                    <div class="comparison-box good-box">
+                        <p><strong>Población Evolutiva</strong></p>
+                        <div style="position: relative; height: 150px;">
+                            <div class="population-dot" style="left: 20%; bottom: 30px;"></div>
+                            <div class="population-dot" style="left: 40%; bottom: 60px;"></div>
+                            <div class="population-dot" style="left: 60%; bottom: 40px;"></div>
+                            <div class="population-dot" style="left: 80%; bottom: 70px;"></div>
+                        </div>
+                        <p class="small-text">Múltiples exploradores simultáneos</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1em;">La población <span class="highlight">"escapa"</span> de trampas locales</p>
+            </section>
+
+            <!-- Slide 9: Aplicaciones reales -->
+            <section>
+                <h2>Aplicaciones Reales</h2>
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="icon">📡</div>
+                        <p><strong>Redes 5G</strong></p>
+                        <p class="small-text">Optimización de cobertura</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">🤖</div>
+                        <p><strong>Robots Autónomos</strong></p>
+                        <p class="small-text">Planificación de rutas</p>
+                    </div>
+                    <div class="card">
+                        <div class="icon">⚡</div>
+                        <p><strong>Energías Renovables</strong></p>
+                        <p class="small-text">Solar y eólica</p>
+                    </div>
+                </div>
+                <div style="margin-top: 2em;">
+                    <p>También: <span class="highlight">Logística, transporte, diseño de ingeniería</span></p>
+                </div>
+            </section>
+
+            <!-- Slide 10: Impacto para estudiantes -->
+            <section>
+                <h2>Impacto para Estudiantes de Posgrado</h2>
+                <div class="glow-box">
+                    <ul>
+                        <li>Se aplica en <span class="highlight">electrónica, computación, mecatrónica, salud, datos, energía</span></li>
+                        <li>Permite resolver problemas donde otros métodos fallan</li>
+                        <li>Áreas con <span class="highlight">alta demanda</span> en investigación y empresas</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Slide 11: Conexión con investigación -->
+            <section>
+                <h2>Conexión con Mi Investigación</h2>
+                <ul>
+                    <li><span class="highlight">Optimización inteligente</span> en sistemas de ingeniería</li>
+                    <li>Uso de <span class="highlight">metaheurísticas avanzadas</span></li>
+                    <li>Cómo estas herramientas superan métodos tradicionales</li>
+                </ul>
+                <div class="glow-box" style="margin-top: 2em;">
+                    <p style="font-size: 1.3em;">Invitación a explorar la línea <span class="highlight">LTSIM</span></p>
+                </div>
+            </section>
+
+            <!-- Slide 12: Cierre inspirador -->
+            <section>
+                <div class="particles">
+                    <div class="particle" style="left: 15%; animation-delay: 0s;"></div>
+                    <div class="particle" style="left: 35%; animation-delay: 1s;"></div>
+                    <div class="particle" style="left: 55%; animation-delay: 2s;"></div>
+                    <div class="particle" style="left: 75%; animation-delay: 3s;"></div>
+                    <div class="particle" style="left: 95%; animation-delay: 4s;"></div>
+                </div>
+                <p class="quote">"La naturaleza es el mejor laboratorio de optimización."</p>
+                <p class="quote" style="margin-top: 1.5em; font-size: 1.5em;">"La IA evolutiva es el siguiente paso hacia sistemas más inteligentes y adaptativos."</p>
+                <div style="margin-top: 3em;">
+                    <h2>¡Gracias!</h2>
+                </div>
+            </section>
+
+            <!-- Slide 13: Preguntas -->
+            <section>
+                <h1 style="font-size: 3em;">¿Dudas o Comentarios?</h1>
+                <div class="dna-helix" style="margin: 3em 0;"></div>
+                <div class="contact-info">
+                    <p>Ing. Georgina Castorena</p>
+                    <p class="small-text">Maestría en Ingeniería Electrónica y Computación</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'slide',
+            transitionSpeed: 'default',
+            backgroundTransition: 'fade',
+            controls: true,
+            progress: true,
+            center: true,
+            slideNumber: true,
+            keyboard: true,
+            overview: true,
+            touch: true,
+            loop: false,
+            rtl: false,
+            fragments: true,
+            embedded: false,
+            help: true,
+            showNotes: false,
+            autoPlayMedia: null,
+            preloadIframes: null,
+            mouseWheel: false,
+            hideInactiveCursor: true,
+            hideCursorTime: 5000,
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>
